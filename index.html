@@ -1109,10 +1109,9 @@ body{background:var(--bg)}
 .tb.b{background:#3a2a1f;color:#fff}
 .tb.p{background:#d9f2e6;color:#11744a}
 .rules .tb{margin:0 4px 0 0}
-#tab-ax .pt .dot.b{stroke:#2b1d12;stroke-width:2}
-#tab-ax .pt .dot.p{stroke:#19a974;stroke-width:2}
 .rg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid;background:transparent}
 .rg.b{border-color:#2b1d12}.rg.p{border-color:#19a974}
+#tab-ax .lab .tbm{fill:var(--muted);font-weight:400;font-size:.9em}
 
 </style>
 </head>
@@ -3073,7 +3072,7 @@ body{background:var(--bg)}
   <ul class="rules lede-list">
     <li><b>座標</b>：橫軸 ＝ log<sub>10</sub>(招式實戰分 ÷ 基準招式實戰分的中位數)，縱軸 ＝ log<sub>10</sub>(招式單體 DPS ÷ 基準招式單體 DPS 的中位數)。0 就是中位數（一半基準招式比它高、一半比它低）；每 +0.3 約等於 2 倍，−0.3 約等於一半。</li>
     <li><b>寶可夢</b>：在模式按鈕下方輸入編號或名稱，只顯示這隻寶可夢能用的攻擊招式。「學習」＝專屬招式＋升級可學招式，「招式機器」＝只能用招式學習器教的招式，「全部」＝兩者合計。它和其他篩選按鈕一樣只決定顯示哪些招式，不影響中位數；按「重置」會清空。</li>
-    <li><b>外圈顏色</b>：<i class="rg b"></i>深色＝會被地形擋（受阻），<i class="rg p"></i>綠色＝不受地形擋（穿牆），詳見「<a href="#mv-kinds" data-go="mv:kinds">攻擊類型</a>」。「地形」按鈕只篩選顯示。</li>
+    <li><b>⊘</b>：招式名後有 ⊘＝會被地形擋（受阻），沒有＝穿牆，詳見「<a href="#mv-kinds" data-go="mv:kinds">攻擊類型</a>」。「地形」按鈕只篩選顯示。</li>
     <li><b>兩種模式</b>（散布圖標題下方切換）：
       <ul>
         <li><b>篩選模式</b>（預設）：基準＝全部攻擊招式。所有篩選按鈕（含屬性）都只決定顯示哪些招式，點的位置不變，可以直接跟全體比較。</li>
@@ -3104,7 +3103,7 @@ body{background:var(--bg)}
       <span class="sg"><button class="chip" data-at="600" aria-pressed="false">10 分</button><button class="chip" data-at="1200" aria-pressed="true">20 分</button></span>
       <span class="sg"><button class="chip" data-as="lv5" aria-pressed="false">Lv5</button><button class="chip" data-as="fin" aria-pressed="true">最終型態</button></span>
       <span class="sg"><span class="lbl2">玩法</span><button class="chip" data-am="avg" aria-pressed="true">三種玩法平均</button><button class="chip" data-am="stand" aria-pressed="false">站樁</button><button class="chip" data-am="kite" aria-pressed="false">繞圈</button><button class="chip" data-am="line" aria-pressed="false">直線</button></span>
-      <span class="sg"><span class="lbl2">地形</span><button class="chip" data-aw="b" aria-pressed="false"><i class="rg b"></i>受阻</button><button class="chip" data-aw="p" aria-pressed="false"><i class="rg p"></i>穿牆</button></span>
+      <span class="sg"><span class="lbl2">地形</span><button class="chip" data-aw="b" aria-pressed="false">受阻 ⊘</button><button class="chip" data-aw="p" aria-pressed="false">穿牆</button></span>
       <span class="sg sreset"><button type="button" class="chip rst" id="axreset">重置</button></span>
     </div></div>
     <div class="count" id="axcount"></div>
@@ -5183,7 +5182,7 @@ render();
     const order = [...pts].sort((a, b) => (b.q.x + b.q.y) - (a.q.x + a.q.y));
     const DIRS = [[1, -1], [1, 1], [-1, -1], [-1, 1], [1, 0], [-1, 0], [0, -1], [0, 1]];
     for (const p of order) {
-      const w = p.q.d.n.length * 11.5 + 4, h = 14;
+      const w = (p.q.d.n.length + (p.q.d.tb === 'b' ? 1 : 0)) * 11.5 + 4, h = 14;
       let best = null, bestS = Infinity;
       for (const dist of [10, 18, 28, 40, 54]) for (const [dx, dy] of DIRS) {
         const ax = p.cx + dx * dist, ay = p.cy + dy * dist * 0.8;
@@ -5204,9 +5203,9 @@ render();
       const d = p.q.d, g = el('g', { class: 'pt', 'data-i': d.id }, gp), lb = p.lab;
       const lx = Math.max(lb.bb.x1, Math.min(p.cx, lb.bb.x2)), ly = Math.max(lb.bb.y1, Math.min(p.cy, lb.bb.y2));
       el('line', { x1: p.cx, y1: p.cy, x2: lx, y2: ly, class: 'ld', style: 'stroke:var(--t-' + d.t + ')' }, g);
-      el('circle', { cx: p.cx, cy: p.cy, r: R, class: 'dot ' + d.tb, style: 'fill:var(--t-' + d.t + ')' }, g);
+      el('circle', { cx: p.cx, cy: p.cy, r: R, class: 'dot', style: 'fill:var(--t-' + d.t + ')' }, g);
       const a = el('a', { href: '#mv-' + d.id, 'data-go': 'mv:' + d.id, class: 'lab' }, g);
-      const t = el('text', { x: (lb.bb.x1 + lb.bb.x2) / 2, y: lb.bb.y2 - 3, 'text-anchor': 'middle' }, a); t.textContent = d.n;
+      const t = el('text', { x: (lb.bb.x1 + lb.bb.x2) / 2, y: lb.bb.y2 - 3, 'text-anchor': 'middle' }, a); t.textContent = d.n; if (d.tb === 'b') { const m = document.createElementNS(NS, 'tspan'); m.setAttribute('class', 'tbm'); m.textContent = '⊘'; t.appendChild(m); }
       g.addEventListener('mouseenter', () => focus(g, p)); g.addEventListener('mouseleave', blur);
       g.addEventListener('focusin', () => focus(g, p)); g.addEventListener('focusout', blur);
     }
