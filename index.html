@@ -1218,6 +1218,12 @@ td.kind .tb{display:table;margin:4px 0 0}
 #tab-md .crumb a:focus-visible,#tab-md .lst a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #tab-moves a.mvp{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}
 #tab-moves a.mvp:hover{border-bottom-color:var(--accent)}
+
+#tab-moves .fit tr.grp th{width:auto}
+#tab-moves .evt td:nth-child(2){color:var(--fg)}
+#tab-moves .evt td{vertical-align:top}
+#tab-moves .evt.fit tr.sp td:not(:last-child){white-space:normal;min-width:7em}
+#tab-moves .evt.fit td:last-child{min-width:18em}
 </style>
 </head>
 <body>
@@ -3319,32 +3325,62 @@ td.kind .tb{display:table;margin:4px 0 0}
 </tbody>
 </table></div>
 <h4>標記與場地</h4>
-<div class="tbl ktbl fit"><table>
-<thead><tr><th scope="col">招式</th><th scope="col">種類</th><th scope="col">屬性</th><th scope="col">半徑</th><th scope="col">持續</th><th scope="col">Lv5 效果</th><th scope="col">冷卻</th></tr></thead>
+<div class="tbl ktbl fit evt"><table>
+<thead><tr><th scope="col">招式</th><th scope="col">屬性</th><th scope="col">Lv5 半徑</th><th scope="col">Lv5 持續</th><th scope="col">Lv5 冷卻</th><th scope="col">Lv1 在場</th><th scope="col">Lv5 效果</th><th scope="col">評價</th></tr></thead>
 <tbody>
-<tr><td>浸水</td><td>標記</td><td>水</td><td class="num">112</td><td class="num">6.5 秒</td><td>易傷 ×1.39</td><td class="num">2.4 秒</td></tr>
-<tr><td>奇跡之眼</td><td>標記</td><td>超能力</td><td class="num">112</td><td class="num">6.5 秒</td><td>易傷 ×1.39</td><td class="num">2.4 秒</td></tr>
-<tr><td>毒粉</td><td>標記</td><td>毒</td><td class="num">106</td><td class="num">7.8 秒</td><td>易傷 ×1.32</td><td class="num">2.4 秒</td></tr>
-<tr><td>撒嬌</td><td>標記</td><td>妖精</td><td class="num">94</td><td class="num">7.8 秒</td><td>易傷 ×1.32</td><td class="num">2.8 秒</td></tr>
-<tr><td>挑釁</td><td>標記</td><td>惡</td><td class="num">119</td><td class="num">6.5 秒</td><td>易傷 ×1.39</td><td class="num">2.4 秒</td></tr>
-<tr><td>青草場地</td><td>場地</td><td>草</td><td class="num">180</td><td class="num">11.8 秒</td><td>減速 25%、你 回復每秒 +2</td><td class="num">4.8 秒</td></tr>
-<tr><td>電氣場地</td><td>場地</td><td>電</td><td class="num">195</td><td class="num">11.8 秒</td><td>易傷 ×1.15、你 速度 +18%</td><td class="num">7.2 秒</td></tr>
-<tr><td>戲法空間</td><td>場地</td><td>超能力</td><td class="num">188</td><td class="num">11.8 秒</td><td>減速 60%</td><td class="num">7.2 秒</td></tr>
-<tr><td>毒瓦斯</td><td>場地</td><td>毒</td><td class="num">165</td><td class="num">9.8 秒</td><td>減速 35%、易傷 ×1.15</td><td class="num">4.8 秒</td></tr>
-<tr><td>潑沙</td><td>場地</td><td>地面</td><td class="num">158</td><td class="num">8.8 秒</td><td>減速 30%、易傷 ×1.2</td><td class="num">4 秒</td></tr>
-<tr><td>羽毛舞</td><td>場地</td><td>飛行</td><td class="num">172</td><td class="num">11.8 秒</td><td>減速 40%、你 防禦 +12%</td><td class="num">3.2 秒</td></tr>
-<tr><td>黏黏網</td><td>場地</td><td>蟲</td><td class="num">188</td><td class="num">13.7 秒</td><td>減速 55%、易傷 ×1.12</td><td class="num">4 秒</td></tr>
-<tr><td>白霧</td><td>場地</td><td>冰</td><td class="num">188</td><td class="num">11.8 秒</td><td>減速 45%、你 防禦 +20%</td><td class="num">7.2 秒</td></tr>
-<tr><td>怨恨</td><td>場地</td><td>幽靈</td><td class="num">180</td><td class="num">11.8 秒</td><td>減速 30%、易傷 ×1.2</td><td class="num">4.8 秒</td></tr>
-<tr><td>龍聲鼓舞</td><td>場地</td><td>龍</td><td class="num">180</td><td class="num">13.7 秒</td><td>減速 20%、你 攻擊 +15%</td><td class="num">4 秒</td></tr>
-<tr><td>薄霧場地</td><td>場地</td><td>妖精</td><td class="num">195</td><td class="num">13.7 秒</td><td>減速 30%、你 防禦 +20%</td><td class="num">6.4 秒</td></tr>
-<tr><td>金屬音</td><td>場地</td><td>鋼</td><td class="num">180</td><td class="num">9.8 秒</td><td>易傷 ×1.25</td><td class="num">5.6 秒</td></tr>
+<tr class="grp"><th colspan="8" scope="colgroup">易傷標記</th></tr>
+<tr><td>浸水</td><td>水</td><td class="num">112</td><td class="num">6.5 秒</td><td class="num">2.4 秒</td><td class="num">100%</td><td>易傷 ×1.39</td><td>A　進圈的敵人受你所有招式 ×1.39，打頭目效果最好</td></tr>
+<tr><td>奇跡之眼</td><td>超能力</td><td class="num">112</td><td class="num">6.5 秒</td><td class="num">2.4 秒</td><td class="num">100%</td><td>易傷 ×1.39</td><td>A　同浸水</td></tr>
+<tr><td>挑釁</td><td>惡</td><td class="num">119</td><td class="num">6.5 秒</td><td class="num">2.4 秒</td><td class="num">100%</td><td>易傷 ×1.39</td><td>A　同浸水，半徑最大</td></tr>
+<tr><td>撒嬌</td><td>妖精</td><td class="num">94</td><td class="num">7.8 秒</td><td class="num">2.8 秒</td><td class="num">100%</td><td>易傷 ×1.32</td><td>B+　易傷較低，半徑最小</td></tr>
+<tr><td>毒粉</td><td>毒</td><td class="num">106</td><td class="num">7.8 秒</td><td class="num">2.4 秒</td><td class="num">100%</td><td>易傷 ×1.32</td><td>B+　易傷較低，持續較長</td></tr>
+<tr class="grp"><th colspan="8" scope="colgroup">易傷場地（附減速或自我增益）</th></tr>
+<tr><td>金屬音</td><td>鋼</td><td class="num">180</td><td class="num">9.8 秒</td><td class="num">5.6 秒</td><td class="num">71%</td><td>易傷 ×1.25</td><td>B　場地裡最高的易傷，沒有減速；Lv1 只有 71% 時間在場</td></tr>
+<tr><td>潑沙</td><td>地面</td><td class="num">158</td><td class="num">8.8 秒</td><td class="num">4 秒</td><td class="num">90%</td><td>減速 30%、易傷 ×1.2</td><td>B　同怨恨，半徑較小</td></tr>
+<tr><td>怨恨</td><td>幽靈</td><td class="num">180</td><td class="num">11.8 秒</td><td class="num">4.8 秒</td><td class="num">100%</td><td>減速 30%、易傷 ×1.2</td><td>B　易傷 ×1.2 加減速 30%</td></tr>
+<tr><td>電氣場地</td><td>電</td><td class="num">195</td><td class="num">11.8 秒</td><td class="num">7.2 秒</td><td class="num">67%</td><td>易傷 ×1.15、你 速度 +18%</td><td>C　易傷加自己速度 +18%，冷卻長</td></tr>
+<tr><td>毒瓦斯</td><td>毒</td><td class="num">165</td><td class="num">9.8 秒</td><td class="num">4.8 秒</td><td class="num">83%</td><td>減速 35%、易傷 ×1.15</td><td>B−　易傷較低，減速 35%</td></tr>
+<tr><td>黏黏網</td><td>蟲</td><td class="num">188</td><td class="num">13.7 秒</td><td class="num">4 秒</td><td class="num">100%</td><td>減速 55%、易傷 ×1.12</td><td>B　以減速 55% 為主，持續最久 13.7 秒</td></tr>
+<tr class="grp"><th colspan="8" scope="colgroup">控場場地（以減速為主）</th></tr>
+<tr><td>戲法空間</td><td>超能力</td><td class="num">188</td><td class="num">11.8 秒</td><td class="num">7.2 秒</td><td class="num">67%</td><td>減速 60%</td><td>A−　減速 60% 最強；Lv1 只有 67% 時間在場</td></tr>
+<tr><td>白霧</td><td>冰</td><td class="num">188</td><td class="num">11.8 秒</td><td class="num">7.2 秒</td><td class="num">67%</td><td>減速 45%、你 防禦 +20%</td><td>B+　減速 45%，自己減傷 +20%</td></tr>
+<tr><td>羽毛舞</td><td>飛行</td><td class="num">172</td><td class="num">11.8 秒</td><td class="num">3.2 秒</td><td class="num">100%</td><td>減速 40%、你 防禦 +12%</td><td>B　減速 40%，自己減傷 +12%，冷卻短</td></tr>
+<tr><td>薄霧場地</td><td>妖精</td><td class="num">195</td><td class="num">13.7 秒</td><td class="num">6.4 秒</td><td class="num">88%</td><td>減速 30%、你 防禦 +20%</td><td>B　減速 30%，自己減傷 +20%</td></tr>
+<tr><td>青草場地</td><td>草</td><td class="num">180</td><td class="num">11.8 秒</td><td class="num">4.8 秒</td><td class="num">100%</td><td>減速 25%、你 回復每秒 +2</td><td>B−　減速 25%，自己回復每秒 +2</td></tr>
+<tr><td>龍聲鼓舞</td><td>龍</td><td class="num">180</td><td class="num">13.7 秒</td><td class="num">4 秒</td><td class="num">100%</td><td>減速 20%、你 攻擊 +15%</td><td>C+　減速 20%，自己攻擊 +15%</td></tr>
 </tbody>
 </table></div>
 <ul class="rules">
 <li><b>標記</b>：施放 0.35 秒後，半徑內的敵人進入易傷，受到你<b>所有招式</b>的傷害 ×(1＋數值)，持續到時間結束；多個來源取最大值，<b>不相加</b>。</li>
 <li><b>場地</b>：在地面留下區域；敵人在裡面時受減速和／或易傷（離開後約 0.7 秒消失），你站在裡面時持續獲得自我增益（每次 0.8 秒、1 層，走出去就消失）。</li>
 <li>標記、場地不造成傷害，不進實戰模擬。</li>
+</ul>
+<h4>其他變化招式：減傷、無敵、回復、分身、天氣</h4>
+<div class="tbl ktbl fit evt"><table>
+<thead><tr><th scope="col">招式</th><th scope="col">Lv1</th><th scope="col">Lv5</th><th scope="col">評價</th></tr></thead>
+<tbody>
+<tr class="grp"><th colspan="4" scope="colgroup">減傷牆</th></tr>
+<tr><td>反射壁</td><td>物理傷害 −35%，8 秒／冷卻 10 秒（在場 80%）</td><td>−40.2%，13.5 秒／冷卻 8.5 秒（100%）</td><td>A　只擋物理；和減傷％<b>分開相乘</b>，不受 80% 上限</td></tr>
+<tr><td>光牆</td><td>特殊傷害 −35%，8 秒／冷卻 10 秒（80%）</td><td>−40.2%，13.5 秒／冷卻 8.5 秒（100%）</td><td>A　只擋特殊；同反射壁</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">無敵</th></tr>
+<tr><td>守住</td><td>無敵 1.5 秒／冷卻 7 秒（21%）</td><td>2.8 秒／冷卻 5 秒（56%）</td><td>A−　冷卻有下限 5 秒；期間完全不受傷</td></tr>
+<tr><td>看穿</td><td>無敵 0.8 秒／冷卻 4 秒（20%）</td><td>1.5 秒／冷卻 3 秒（50%）</td><td>B+　比守住短，冷卻下限 3 秒</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">回復</th></tr>
+<tr><td>睡覺</td><td>回 60%、睡 2 秒／冷卻 18 秒（約 3.3%／秒）</td><td>回 83%、睡 1.45 秒／冷卻 15.3 秒（約 5.4%／秒）</td><td>B　單次回復最多；睡著時不能移動和攻擊</td></tr>
+<tr><td>集沙</td><td>回 25%、停 0.8 秒／冷卻 10 秒（約 2.5%／秒）</td><td>回 34.5%、停 0.58 秒／冷卻 8.5 秒（約 4.1%／秒）</td><td>B−　停得最短</td></tr>
+<tr><td>羽棲</td><td>回 22%、停 1.2 秒／冷卻 9 秒（約 2.4%／秒）</td><td>回 30%、停 0.87 秒／冷卻 7.65 秒（約 4.0%／秒）</td><td>B−</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">吸引</th></tr>
+<tr><td>影子分身</td><td>1 個分身 4 秒／冷卻 8 秒（在場 50%），吸引半徑 260</td><td>2 個分身 5.2 秒／冷卻 6.8 秒（76%），半徑 338</td><td>C+　分身吸引附近的敵人</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">天氣</th></tr>
+<tr><td>大晴天</td><td>火 ×1.5、水 ×0.5，持續 20 秒</td><td>持續 74 秒；換招式也持續</td><td>看屬性　主屬性是火才有意義</td></tr>
+<tr><td>求雨</td><td>水 ×1.5、電 ×1.2、火 ×0.5，持續 20 秒</td><td>持續 74 秒</td><td>看屬性　水、電屬性</td></tr>
+<tr><td>沙暴</td><td>岩石、地面、鋼 ×1.3，持續 20 秒；其他屬性受傷，你也一樣</td><td>持續 74 秒</td><td>看屬性　只有岩石、地面、鋼划算</td></tr>
+</tbody>
+</table></div>
+<ul class="rules">
+<li>排序：依種類（減傷牆、無敵、回復、吸引、天氣），種類內由強到弱；括號裡的百分比是「在場」時間占比（持續 ÷ 冷卻）。</li>
+<li>回復％是最大體力的比例；睡覺、集沙、羽棲回復期間不能移動和攻擊，約損失 8～13% 的時間。</li>
+<li>天氣用一次可以持續 20 秒（Lv5 約 74 秒），換招式也會維持；完整倍率（含下雪、起霧）見「攻擊類型」表的天氣一列。</li>
 </ul>
 <h4>和屬性命中效果的關係</h4>
 <div class="tbl ktbl fit"><table>
@@ -3421,48 +3457,61 @@ td.kind .tb{display:table;margin:4px 0 0}
 </tbody>
 </table></div>
 <h4>強化招式與其他增益來源</h4>
-<div class="tbl ktbl bufsrc"><table>
-<thead><tr><th scope="col">來源</th><th scope="col">格子</th><th scope="col">每層</th><th scope="col">層數上限</th><th scope="col">持續</th><th scope="col">施放間隔／觸發方式</th></tr></thead>
+<ul class="rules">
+<li><b>排序</b>：格子依對輸出和存活的重要性排列，格子內依 Lv5 滿層由高到低（月光依實際可維持的值）。</li>
+<li><b>滿層</b> ＝ 層數 × 每層；Lv5 是層數 +2、每層 ×1.96。<b>疊滿</b> ＝ 施放間隔 ×（層數 − 1），之後只要持續在當前欄位就一直維持。</li>
+<li><b>評價</b>：S ＝ 專屬、上限最高；A ＝ 通用主力；B ＝ 可用；C ＝ 效果有限。只比較同一格子內的強弱。</li>
+<li><b>代價</b>：同欄每多一個招式（含強化招式），欄內攻擊招式的傷害係數 ×0.8（2 招）、×0.667（3 招）、×0.575（4 招）。以 1 個攻擊招式搭配強化招式算，加第 1、2、3 個強化招式要讓輸出多出 25%、20%、16% 以上才划算；各攻擊類強化在 Lv1 就過關。</li>
+</ul>
+<div class="tbl ktbl fit evt"><table>
+<thead><tr><th scope="col">來源</th><th scope="col">每層 × 層數</th><th scope="col">持續／間隔</th><th scope="col">Lv1 滿層</th><th scope="col">Lv5 滿層</th><th scope="col">Lv5 疊滿</th><th scope="col">評價</th></tr></thead>
 <tbody>
-<tr><td>劍舞</td><td>物攻</td><td class="num">13%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.85 秒</td></tr>
-<tr><td>詭計</td><td>特攻</td><td class="num">13%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.85 秒</td></tr>
-<tr><td>高速移動</td><td>速度</td><td class="num">10%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.85 秒</td></tr>
-<tr><td>變硬</td><td>防禦</td><td class="num">減傷 7%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.85 秒</td></tr>
-<tr><td>水流環</td><td>回復</td><td class="num">每秒 1.6</td><td class="num">4（Lv5：6）</td><td class="num">8 秒</td><td class="num">0.9 秒</td></tr>
-<tr><td>龍之舞</td><td>物攻</td><td class="num">11%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.7 秒</td></tr>
-<tr><td>大地掌控（專屬）</td><td>特攻</td><td class="num">18%</td><td class="num">5（Lv5：7）</td><td class="num">8 秒</td><td class="num">0.85 秒</td></tr>
-<tr><td>腹鼓</td><td>物攻</td><td class="num">35%</td><td class="num">2（Lv5：4）</td><td class="num">10 秒</td><td class="num">3 秒；每次扣最大體力 20%</td></tr>
-<tr><td>光合作用</td><td>回復</td><td class="num">每秒 5</td><td class="num">1（Lv5：3）</td><td class="num">3 秒</td><td class="num">4 秒</td></tr>
-<tr><td>生長</td><td>攻擊</td><td class="num">8%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.85 秒</td></tr>
-<tr><td>充電</td><td>攻擊</td><td class="num">9%</td><td class="num">4（Lv5：6）</td><td class="num">7 秒</td><td class="num">0.9 秒</td></tr>
-<tr><td>溶化</td><td>防禦</td><td class="num">減傷 12%</td><td class="num">3（Lv5：5）</td><td class="num">7 秒</td><td class="num">0.9 秒</td></tr>
-<tr><td>順風</td><td>速度</td><td class="num">30%</td><td class="num">1（Lv5：3）</td><td class="num">4 秒</td><td class="num">3 秒</td></tr>
-<tr><td>蝶舞</td><td>特攻</td><td class="num">11%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.7 秒</td></tr>
-<tr><td>岩石打磨</td><td>速度</td><td class="num">18%</td><td class="num">3（Lv5：5）</td><td class="num">7 秒</td><td class="num">0.9 秒</td></tr>
-<tr><td>極光幕</td><td>防禦</td><td class="num">減傷 14%</td><td class="num">3（Lv5：5）</td><td class="num">8 秒</td><td class="num">1.2 秒</td></tr>
-<tr><td>月光</td><td>回復</td><td class="num">每秒 5</td><td class="num">1（Lv5：3）</td><td class="num">3 秒</td><td class="num">6 秒</td></tr>
-<tr><td>鐵壁</td><td>防禦</td><td class="num">減傷 20%</td><td class="num">2（Lv5：4）</td><td class="num">6 秒</td><td class="num">1.2 秒</td></tr>
-<tr><td>新月祈禱（專屬）</td><td>回復</td><td class="num">每秒 2.4</td><td class="num">4（Lv5：6）</td><td class="num">8 秒</td><td class="num">0.9 秒</td></tr>
-<tr><td>螢火（專屬）</td><td>特攻</td><td class="num">20%</td><td class="num">5（Lv5：7）</td><td class="num">7 秒</td><td class="num">0.85 秒</td></tr>
-<tr><td>叢林治療（專屬）</td><td>回復</td><td class="num">每秒 2.2</td><td class="num">4（Lv5：6）</td><td class="num">8 秒</td><td class="num">0.9 秒</td></tr>
-<tr><td>背水一戰（專屬）</td><td>攻擊</td><td class="num">20%</td><td class="num">3（Lv5：5）</td><td class="num">8 秒</td><td class="num">0.9 秒；每次扣最大體力 10%</td></tr>
-<tr><td>青草場地（場地）</td><td>回復</td><td class="num">每秒 2</td><td class="num">1</td><td class="num">0.8 秒</td><td>站在場地內時持續補上</td></tr>
-<tr><td>電氣場地（場地）</td><td>速度</td><td class="num">18%</td><td class="num">1</td><td class="num">0.8 秒</td><td>站在場地內時持續補上</td></tr>
-<tr><td>羽毛舞（場地）</td><td>防禦</td><td class="num">減傷 12%</td><td class="num">1</td><td class="num">0.8 秒</td><td>站在場地內時持續補上</td></tr>
-<tr><td>白霧（場地）</td><td>防禦</td><td class="num">減傷 20%</td><td class="num">1</td><td class="num">0.8 秒</td><td>站在場地內時持續補上</td></tr>
-<tr><td>龍聲鼓舞（場地）</td><td>攻擊</td><td class="num">15%</td><td class="num">1</td><td class="num">0.8 秒</td><td>站在場地內時持續補上</td></tr>
-<tr><td>薄霧場地（場地）</td><td>防禦</td><td class="num">減傷 20%</td><td class="num">1</td><td class="num">0.8 秒</td><td>站在場地內時持續補上</td></tr>
-<tr><td>特性：碎裂鎧甲／不屈之心／膽怯</td><td>速度</td><td class="num">20%／10%／25%</td><td class="num">1／2／1</td><td class="num">3／3／4 秒</td><td>被打中時（條件見「特性」分頁）</td></tr>
-<tr><td>特性：持久</td><td>防禦</td><td class="num">減傷 3%</td><td class="num">5</td><td class="num">6 秒</td><td>被近身攻擊打中時</td></tr>
-<tr><td>專屬 Z 招式（有強化效果的）</td><td>攻擊、速度、防禦</td><td class="num">20%</td><td class="num">3</td><td class="num">20 秒</td><td>Z 招式結束時</td></tr>
-<tr><td>特性：心情不定</td><td>（不佔格子）</td><td class="num">10%</td><td class="num">1</td><td class="num">10 秒</td><td>每 10 秒隨機提升攻擊、特攻、速度或防禦其中一項，是獨立倍率，和所有格子<b>相乘</b></td></tr>
+<tr class="grp"><th colspan="7" scope="colgroup">物攻<small>只加成物理招式</small></th></tr>
+<tr><td>腹鼓</td><td class="num">35% × 2（Lv5：4）</td><td class="num">10 秒／3 秒</td><td class="num">+70%</td><td class="num"><b>+274%（×3.74）</b></td><td class="num">9.0 秒</td><td>B　數值最高，但每 3 秒扣最大體力 20%（約 6.7%／秒）；程式只檢查體力夠不夠付，層數滿了也照扣</td></tr>
+<tr><td>劍舞</td><td class="num">13% × 5（Lv5：7）</td><td class="num">7 秒／0.85 秒</td><td class="num">+65%</td><td class="num"><b>+178%（×2.78）</b></td><td class="num">5.1 秒</td><td>A　物理通用主力</td></tr>
+<tr><td>龍之舞</td><td class="num">11% × 5（Lv5：7）</td><td class="num">7 秒／0.7 秒</td><td class="num">+55%</td><td class="num"><b>+151%（×2.51）</b></td><td class="num">4.2 秒</td><td>B+　疊得最快，上限比劍舞低</td></tr>
+<tr class="grp"><th colspan="7" scope="colgroup">特攻<small>只加成特殊招式</small></th></tr>
+<tr><td>螢火（專屬）</td><td class="num">20% × 5（Lv5：7）</td><td class="num">7 秒／0.85 秒</td><td class="num">+100%</td><td class="num"><b>+274%（×3.74）</b></td><td class="num">5.1 秒</td><td>S　霏歐納、瑪納霏專屬，Lv1 就 +100%</td></tr>
+<tr><td>大地掌控（專屬）</td><td class="num">18% × 5（Lv5：7）</td><td class="num">8 秒／0.85 秒</td><td class="num">+90%</td><td class="num"><b>+247%（×3.47）</b></td><td class="num">5.1 秒</td><td>S　哲爾尼亞斯專屬，Lv1 就 +90%</td></tr>
+<tr><td>詭計</td><td class="num">13% × 5（Lv5：7）</td><td class="num">7 秒／0.85 秒</td><td class="num">+65%</td><td class="num"><b>+178%（×2.78）</b></td><td class="num">5.1 秒</td><td>A　特殊通用主力</td></tr>
+<tr><td>蝶舞</td><td class="num">11% × 5（Lv5：7）</td><td class="num">7 秒／0.7 秒</td><td class="num">+55%</td><td class="num"><b>+151%（×2.51）</b></td><td class="num">4.2 秒</td><td>B+　疊得快，上限比詭計低</td></tr>
+<tr class="grp"><th colspan="7" scope="colgroup">攻擊<small>物理和特殊都加成，和物攻／特攻格子相乘</small></th></tr>
+<tr><td>背水一戰（專屬）</td><td class="num">20% × 3（Lv5：5）</td><td class="num">8 秒／0.9 秒</td><td class="num">+60%</td><td class="num"><b>+196%（×2.96）</b></td><td class="num">3.6 秒</td><td>高代價　列陣兵專屬；每 0.9 秒扣最大體力 10%（約 11%／秒），體力會長期偏低</td></tr>
+<tr><td>生長</td><td class="num">8% × 5（Lv5：7）</td><td class="num">7 秒／0.85 秒</td><td class="num">+40%</td><td class="num"><b>+110%（×2.10）</b></td><td class="num">5.1 秒</td><td>B+　物理和特殊都加成，可和物攻／特攻格子相乘</td></tr>
+<tr><td>充電</td><td class="num">9% × 4（Lv5：6）</td><td class="num">7 秒／0.9 秒</td><td class="num">+36%</td><td class="num"><b>+106%（×2.06）</b></td><td class="num">4.5 秒</td><td>B　略遜於生長，疊滿稍快</td></tr>
+<tr><td>龍聲鼓舞（場地）</td><td class="num">+15% × 1</td><td class="num">0.8 秒／持續補上</td><td class="num">+15%</td><td class="num"><b>+15%</b></td><td class="num">—</td><td>C　場內才有；同時減速敵人 20%</td></tr>
+<tr class="grp"><th colspan="7" scope="colgroup">防禦<small>減傷％和卡片、永久強化相加，上限 80%</small></th></tr>
+<tr><td>鐵壁</td><td class="num">減傷 20% × 2（Lv5：4）</td><td class="num">6 秒／1.2 秒</td><td class="num">減傷 40%</td><td class="num"><b>減傷 157%</b></td><td class="num">3.6 秒</td><td>S　疊滿最快，Lv3 就 84%，已過 80% 上限</td></tr>
+<tr><td>極光幕</td><td class="num">減傷 14% × 3（Lv5：5）</td><td class="num">8 秒／1.2 秒</td><td class="num">減傷 42%</td><td class="num"><b>減傷 137%</b></td><td class="num">4.8 秒</td><td>A　Lv3 78%，加一點卡片就封頂</td></tr>
+<tr><td>溶化</td><td class="num">減傷 12% × 3（Lv5：5）</td><td class="num">7 秒／0.9 秒</td><td class="num">減傷 36%</td><td class="num"><b>減傷 118%</b></td><td class="num">3.6 秒</td><td>B+　Lv3 67%</td></tr>
+<tr><td>變硬</td><td class="num">減傷 7% × 5（Lv5：7）</td><td class="num">7 秒／0.85 秒</td><td class="num">減傷 35%</td><td class="num"><b>減傷 96%</b></td><td class="num">5.1 秒</td><td>B　疊得最慢，Lv3 59%，Lv5 才過上限</td></tr>
+<tr><td>白霧（場地）</td><td class="num">減傷 20% × 1</td><td class="num">0.8 秒／持續補上</td><td class="num">減傷 20%</td><td class="num"><b>減傷 20%</b></td><td class="num">—</td><td>C　場內才有；同時減速敵人 45%</td></tr>
+<tr><td>薄霧場地（場地）</td><td class="num">減傷 20% × 1</td><td class="num">0.8 秒／持續補上</td><td class="num">減傷 20%</td><td class="num"><b>減傷 20%</b></td><td class="num">—</td><td>C　場內才有；同時減速敵人 30%</td></tr>
+<tr class="sp"><td>特性：持久</td><td class="num">減傷 3% × 5</td><td class="num">6 秒／被近身攻擊打中時</td><td class="num">減傷 15%</td><td class="num"><b>減傷 15%</b></td><td class="num">打中 5 次</td><td>C　被近身攻擊打中才疊</td></tr>
+<tr><td>羽毛舞（場地）</td><td class="num">減傷 12% × 1</td><td class="num">0.8 秒／持續補上</td><td class="num">減傷 12%</td><td class="num"><b>減傷 12%</b></td><td class="num">—</td><td>C　場內才有；同時減速敵人 40%，冷卻短</td></tr>
+<tr class="grp"><th colspan="7" scope="colgroup">回復<small>每秒回復，和固定回復相加（體力中位數 101，水流環 Lv5 約 18%／秒）</small></th></tr>
+<tr><td>光合作用</td><td class="num">每秒 5 × 1（Lv5：3）</td><td class="num">3 秒／4 秒</td><td class="num">5／秒（平均 3.8）</td><td class="num"><b>29.4／秒</b></td><td class="num">8.0 秒</td><td>B+　回復量最高，但 Lv5 約 8 秒才疊滿 3 層</td></tr>
+<tr><td>新月祈禱（專屬）</td><td class="num">每秒 2.4 × 4（Lv5：6）</td><td class="num">8 秒／0.9 秒</td><td class="num">9.6／秒</td><td class="num"><b>28.2／秒</b></td><td class="num">4.5 秒</td><td>A　克雷色利亞專屬</td></tr>
+<tr><td>叢林治療（專屬）</td><td class="num">每秒 2.2 × 4（Lv5：6）</td><td class="num">8 秒／0.9 秒</td><td class="num">8.8／秒</td><td class="num"><b>25.9／秒</b></td><td class="num">4.5 秒</td><td>A　薩戮德專屬</td></tr>
+<tr><td>水流環</td><td class="num">每秒 1.6 × 4（Lv5：6）</td><td class="num">8 秒／0.9 秒</td><td class="num">6.4／秒</td><td class="num"><b>18.8／秒</b></td><td class="num">4.5 秒</td><td>A　Lv5 持續 12 秒＞間隔，穩定維持；Lv1 就有 6.4／秒</td></tr>
+<tr><td>月光</td><td class="num">每秒 5 × 1（Lv5：3）</td><td class="num">3 秒／6 秒</td><td class="num">5／秒（平均 2.5）</td><td class="num"><b>29.4／秒（理論）</b></td><td class="num">12.0 秒</td><td>C　Lv5 持續 4.5 秒＜間隔 6 秒，層數累積不起來，實際平均約 7.4／秒（未計冷卻縮減）</td></tr>
+<tr><td>青草場地（場地）</td><td class="num">每秒 2 × 1</td><td class="num">0.8 秒／持續補上</td><td class="num">2／秒</td><td class="num"><b>2／秒</b></td><td class="num">—</td><td>C　場內才有；同時減速敵人 25%</td></tr>
+<tr class="grp"><th colspan="7" scope="colgroup">速度<small>移動速度，和其他速度倍率相乘</small></th></tr>
+<tr><td>岩石打磨</td><td class="num">18% × 3（Lv5：5）</td><td class="num">7 秒／0.9 秒</td><td class="num">+54%</td><td class="num"><b>+176%</b></td><td class="num">3.6 秒</td><td>A　Lv5 3.6 秒疊滿</td></tr>
+<tr><td>順風</td><td class="num">30% × 1（Lv5：3）</td><td class="num">4 秒／3 秒</td><td class="num">+30%</td><td class="num"><b>+176%</b></td><td class="num">6.0 秒</td><td>B　Lv5 要 6 秒疊滿；Lv1 單層 +30%、4 秒</td></tr>
+<tr><td>高速移動</td><td class="num">10% × 5（Lv5：7）</td><td class="num">7 秒／0.85 秒</td><td class="num">+50%</td><td class="num"><b>+137%</b></td><td class="num">5.1 秒</td><td>B　速度只換走位和逃生，不增加輸出</td></tr>
+<tr class="sp"><td>特性：碎裂鎧甲／不屈之心／膽怯</td><td class="num">20%／10%／25% × 1／2／1</td><td class="num">3／3／4 秒／被打中時</td><td class="num">+20%／+20%／+25%</td><td class="num"><b>+20%／+20%／+25%</b></td><td class="num">—</td><td>C　被打中才觸發，條件見「特性」分頁</td></tr>
+<tr><td>電氣場地（場地）</td><td class="num">+18% × 1</td><td class="num">0.8 秒／持續補上</td><td class="num">+18%</td><td class="num"><b>+18%</b></td><td class="num">—</td><td>C　場內才有；同時讓敵人易傷 ×1.15</td></tr>
+<tr class="grp"><th colspan="7" scope="colgroup">其他來源<small>條件觸發或同時佔多格</small></th></tr>
+<tr class="sp"><td>專屬 Z 招式（有強化效果的）</td><td class="num">20% × 3</td><td class="num">20 秒／Z 招式結束時</td><td class="num">攻擊、速度、防禦各 +60%</td><td class="num"><b>攻擊、速度、防禦各 +60%</b></td><td class="num">—</td><td>B　三格同時，只在 Z 招式結束後 20 秒</td></tr>
+<tr class="sp"><td>特性：心情不定</td><td class="num">10% × 1</td><td class="num">10 秒／每 10 秒</td><td class="num">+10%</td><td class="num"><b>+10%</b></td><td class="num">—</td><td>C　隨機提升攻擊、特攻、速度或防禦其中一項；不佔格子，是獨立倍率，和所有格子<b>相乘</b></td></tr>
 </tbody>
 </table></div>
 <ul class="rules">
 <li>強化招式升級（22 個都一樣）：Lv2 層數 +1、Lv3 每層 ×1.4、Lv4 持續時間 ×1.5、Lv5 層數再 +1 且每層再 ×1.4（水流環等回復類同樣處理）。</li>
-<li>Lv5 滿層（每層 × 層數）：<br>物攻：劍舞 +178.4%、龍之舞 +150.9%、腹鼓 +274.4%<br>特攻：詭計 +178.4%、大地掌控 +247%、蝶舞 +150.9%、螢火 +274.4%<br>攻擊：生長 +109.8%、充電 +105.8%、背水一戰 +196%<br>速度：高速移動 +137.2%、順風 +176.4%、岩石打磨 +176.4%<br>防禦：變硬 減傷 96%、溶化 減傷 117.6%、極光幕 減傷 137.2%、鐵壁 減傷 156.8%（受 80% 上限限制）<br>回復：水流環 每秒 +18.8、光合作用 每秒 +29.4、月光 每秒 +29.4、新月祈禱 每秒 +28.2、叢林治療 每秒 +25.9</li>
-<li>強化招式只在當前欄位時施放和冷卻；要和攻擊招式同時用必須用羈絆結合（兩招傷害各 ×0.8），或者切過去疊滿再切回來，增益還會維持 7 秒（Lv4 起 10.5 秒）。</li>
+<li>強化招式只在當前欄位時施放和冷卻；要和攻擊招式同時用必須用羈絆結合，或者切過去疊滿再切回來，增益還會維持 7 秒（Lv4 起 10.5 秒）。</li>
 <li>「攻擊」格子強化（生長、充電、背水一戰）同時加成物理和特殊招式。</li>
+<li>防禦格子超過 80% 的部分用不到：鐵壁 Lv3、極光幕 Lv3 加卡片就會封頂，Lv5 的變硬、溶化也一樣。</li>
 </ul>
 <h4>計算關係</h4>
 <p class="formula">攻擊力 ＝ 基礎攻擊 × 道具攻擊倍率（例如幸運薰香 ×0.85）×（1 ＋ 攻擊格子）</p>
