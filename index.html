@@ -1207,13 +1207,18 @@ td.kind .tb{display:table;margin:4px 0 0}
 #tab-md .note{color:var(--muted);max-width:80ch;margin:0;font-size:14px}
 #tab-md .note a{color:var(--accent)}
 #tab-md .meta b{color:var(--fg)}
-#tab-md .lst{list-style:none;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);column-width:210px;column-gap:22px;font-size:14px}
+#tab-md .lst{list-style:none;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);column-width:280px;column-gap:22px;font-size:14px}
 #tab-md .lst li{break-inside:avoid;display:flex;align-items:baseline;gap:6px;padding:2px 0}
 #tab-md .lst .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;flex:none}
 #tab-md .lst .td{display:inline-flex;gap:2px;width:20px;flex:none}
 #tab-md .lst .tdot{width:8px;height:8px;margin:0}
 #tab-md .lst a{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--muted);min-width:0}
 #tab-md .lst a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+#tab-md .lst .nmab{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+#tab-md .lst .abs{display:inline-flex;flex-wrap:wrap;gap:0 4px;font-size:12px;color:var(--muted)}
+#tab-md .lst .ab1+.ab1:before{content:"・";margin-right:4px}
+#tab-md .lst .ab1.hid:after{content:"隱";font-size:10px;margin-left:2px;padding:0 3px;border:1px solid var(--line);border-radius:999px}
+#tab-md .lst .abs a{color:var(--muted);border-bottom:1px dotted var(--line)}
 #tab-md .lst em{font-style:normal;font-size:11px;padding:0 5px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);flex:none}
 #tab-md .crumb a:focus-visible,#tab-md .lst a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #tab-moves a.mvp{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}
@@ -3816,10 +3821,28 @@ td.kind .tb{display:table;margin:4px 0 0}
   <h3 id="gm-xp">經驗值</h3>
   <ul class="rules">
     <li>每次升級出 <b>4 張</b>卡。</li>
-    <li>敵人倒下時留下經驗球，要走進<b>吸取範圍</b>才會被吸過來：基礎 78，永久強化「磁鐵」每級 +12%，升級卡「磁鐵」每張 +25%（加法）。撿到「磁鐵」掉落物會把全場掉落物一次吸過來。</li>
+    <li>敵人倒下時留下經驗球，要走進<b>吸取範圍</b>才會被吸過來：基礎半徑 78，會被永久強化、威望、特性和升級卡放大（見下方「吸取範圍」）。撿到「磁鐵」掉落物會把全場掉落物一次吸過來。</li>
     <li><b>經驗倍率</b>：永久強化「智慧」每級 +2%（最多 8 級）、升級卡「學習」每張 +8%（加法，最多 15 張）、稀有卡「智慧」+15%（每局一次，每次升級 5% 機率出現）、攜帶道具「幸運蛋」×1.3、「經驗護符」×1.2。全部來源見下方「經驗與寶可幣加成一覽」。</li>
     <li>寶可夢升到 <b>Lv20 和 Lv40</b> 時會在局中變強或進化（會出現專用的進化卡，優先排在 4 張卡的最前面）。已進化的寶可夢開局只有第一階段的能力，到 Lv40 才是自己的能力，詳見「寶可夢」分頁。</li>
     <li>一次拿到很多經驗時可以連升好幾級，每一級都會各給一次升級卡。合作模式每人拿到的經驗 ÷（1 ＋ 0.5 ×（人數 − 1））。</li>
+  </ul>
+  <h4>吸取範圍</h4>
+  <ul class="rules">
+  <li><b>半徑</b> ＝ 78 × 永久強化 × 威望 × 特性 × 升級卡。所有掉落物（經驗球、寶可幣、回復、道具等）都用同一個範圍；進入範圍後會一路飛向你。</li>
+  <li><b>地圖沒有邊界</b>（程式依座標無限生成），所以「地圖的 80%」沒有固定範圍。下表改用<b>畫面</b>來算：你在畫面正中央，吸取範圍是一個圓，要蓋住畫面面積的 80%。</li>
+  <li>畫面至少 768 × 420（遊戲像素）：比例比 1.83 窄的螢幕寬固定 768，比它寬的螢幕高固定 420。鏡頭拉遠（極巨化、光亮寶玉）時畫面更大，要的卡更多。</li>
+  </ul>
+  <div class="tbl"><table>
+  <thead><tr><th scope="col">來源</th><th scope="col">加成</th><th scope="col">上限</th><th scope="col">說明</th></tr></thead>
+  <tbody><tr><th scope="row">基礎</th><td class="num">78</td><td>—</td><td>每隻寶可夢都一樣</td></tr><tr><th scope="row">永久強化「磁鐵」</th><td class="num">每級 +12%</td><td class="num">6 級（×1.72）</td><td>和其他來源相乘；1 ＋ 0.12 × 級數</td></tr><tr><th scope="row">威望</th><td class="num">每級 +0.2%</td><td class="num">100 級（×1.2）</td><td>只對那一隻有效；和其他來源相乘</td></tr><tr><th scope="row">特性 <a href="#ab-frisk" data-go="ab:frisk">察覺</a>、<a href="#ab-magnet-pull" data-go="ab:magnet-pull">磁力</a>、<a href="#ab-sticky-hold" data-go="ab:sticky-hold">黏著</a></th><td class="num">×1.2</td><td>—</td><td>開局套用；<a href="#ab-illuminate" data-go="ab:illuminate">發光</a>是 ×1.1</td></tr><tr><th scope="row">升級卡「磁鐵」</th><td class="num">每張 +25%</td><td>不限張數</td><td>卡片之間用加法（1 ＋ 0.25 × 張數），再和其他來源相乘</td></tr><tr><th scope="row">祭壇力量「磁鐵」</th><td class="num">×4</td><td>持續 25 秒（帶模仿香草 50 秒）</td><td>暫時的，和其他來源相乘</td></tr><tr><th scope="row">掉落物「磁鐵」</th><td>把全場掉落物一次吸過來</td><td>—</td><td>撿到才有效，不看範圍</td></tr></tbody></table></div>
+  <h4>蓋住畫面 80% 最少要幾張「磁鐵」升級卡</h4>
+  <div class="tbl"><table>
+  <thead><tr><th scope="col">螢幕比例</th><th scope="col">畫面大小</th><th scope="col">所需半徑</th><th scope="col">所需倍率</th><th scope="col">沒有其他加成</th><th scope="col">永久強化 6 級（×1.72）</th><th scope="col">再加威望 100 級（×2.06）</th><th scope="col">再加特性 ×1.2（×2.48）</th></tr></thead>
+  <tbody><tr><th scope="row">16:9</th><td class="num">768 × 432</td><td class="num">332</td><td class="num">×4.26</td><td class="num"><b>14</b> 張</td><td class="num"><b>6</b> 張</td><td class="num"><b>5</b> 張</td><td class="num"><b>3</b> 張</td></tr><tr><th scope="row">16:10</th><td class="num">768 × 480</td><td class="num">338</td><td class="num">×4.34</td><td class="num"><b>14</b> 張</td><td class="num"><b>7</b> 張</td><td class="num"><b>5</b> 張</td><td class="num"><b>4</b> 張</td></tr><tr><th scope="row">4:3</th><td class="num">768 × 576</td><td class="num">352</td><td class="num">×4.51</td><td class="num"><b>15</b> 張</td><td class="num"><b>7</b> 張</td><td class="num"><b>5</b> 張</td><td class="num"><b>4</b> 張</td></tr><tr><th scope="row">19.5:9（手機）</th><td class="num">910 × 420</td><td class="num">384</td><td class="num">×4.92</td><td class="num"><b>16</b> 張</td><td class="num"><b>8</b> 張</td><td class="num"><b>6</b> 張</td><td class="num"><b>4</b> 張</td></tr><tr><th scope="row">21:9</th><td class="num">980 × 420</td><td class="num">411</td><td class="num">×5.26</td><td class="num"><b>18</b> 張</td><td class="num"><b>9</b> 張</td><td class="num"><b>7</b> 張</td><td class="num"><b>5</b> 張</td></tr></tbody></table></div>
+  <ul class="rules">
+  <li>右邊四欄是最少要的<b>卡片張數</b>，每一欄都比前一欄多一個來源。以 16:9 為例，沒有任何升級卡時，永久強化 6 級只蓋住 17%，再加威望 100 級 25%，再加特性 35%（沒有加成時 6%）。</li>
+  <li>永久強化最高只有 ×1.72，所以只靠局外強化做不到，一定要靠升級卡。</li>
+  <li>祭壇的 ×4 單獨用半徑是 312，蓋住 16:9 畫面約 74%；再加 1 張卡就夠。</li>
   </ul>
   <h4>升級需要的經驗</h4>
   <p class="formula">需要經驗 ＝ ⌊ 8 ＋ 6 × 等級 ＋ 1.6 × 等級<sup>1.75</sup> ⌋</p>
@@ -3930,7 +3953,7 @@ td.kind .tb{display:table;margin:4px 0 0}
       <tr><th scope="row">裂縫傳說</th><td>14 顆大經驗球、回復、磁鐵、2 個力量球、50% 機率 10 連扭蛋券、3 張扭蛋券、10 枚寶可幣（每枚 8）</td></tr>
       <tr><th scope="row">草叢</th><td>回復 5%、寶可幣 1（6%）</td></tr>
       <tr><th scope="row">岩石</th><td>經驗 6（40%）、寶可幣 2（25%）、回復 6%</td></tr>
-      <tr><th scope="row">上鎖的寶箱</th><td>單人直接升 1 級；多人時每人只升 1/人數 級（2 人半級、3 人 1/3 級）</td></tr><tr><th scope="row">聖誕活動（至 1/6）</th><td>拐杖糖：每局額度約每分鐘 1.25 根，冰屬性敵人額度 ≥1 就會掉、其他敵人要額度 ≥3；阿爾宙斯登場時一次給 60 根（用途見「<a href="#it-drops" data-go="it:drops">道具</a>」分頁）</td></tr>
+      <tr><th scope="row">上鎖的寶箱</th><td>單人直接升 1 級；多人時每人只升 1/人數 級（2 人半級、3 人 1/3 級）</td></tr><tr><th scope="row">聖誕活動（至 1/6）</th><td>拐杖糖：每局額度約每分鐘 1.25 根，冰屬性敵人額度 ≥1 就會掉、其他敵人要額度 ≥3；阿爾宙斯登場時一次給 60 根（只給這一次，不看對戰時間；對戰中場上沒有其他敵人，額度不再增加）（用途見「<a href="#it-drops" data-go="it:drops">道具</a>」分頁）</td></tr>
     </tbody></table></div>
 </section>
 </div>
@@ -3989,7 +4012,7 @@ td.kind .tb{display:table;margin:4px 0 0}
   <h2>場上掉落物</h2>
   <div class="tbl"><table>
     <thead><tr><th scope="col">掉落物</th><th scope="col">效果</th><th scope="col">補充</th><th scope="col">從哪裡來</th></tr></thead>
-    <tbody><tr><th scope="row"><b>經驗球</b></th><td>經驗值</td><td class="nt">經驗值 20 以上的是大經驗球（金色）。</td><td class="nt">每隻寶可夢；岩石 40%；南瓜</td></tr><tr><th scope="row"><b>回復</b></th><td>回復最大體力的 30%</td><td class="nt"></td><td class="nt">普通寶可夢 1.2%；頭目、傳說必掉；小寶箱 50%；草叢 5%；岩石 6%</td></tr><tr><th scope="row"><b>磁鐵</b></th><td>把整張地圖上的掉落物全部吸過來</td><td class="nt"></td><td class="nt">普通寶可夢 0.8%；頭目、傳說必掉；小寶箱 50%</td></tr><tr><th scope="row"><b>炸彈</b></th><td>畫面上所有敵人受到 60 ＋ 14 × 等級 的傷害</td><td class="nt">不受屬性和防禦影響。</td><td class="nt">普通寶可夢 0.6%</td></tr><tr><th scope="row"><b>寶可幣</b></th><td>本局獲得的寶可幣，結束後存入帳號</td><td class="nt">見「遊戲機制」分頁的寶可幣算法。</td><td class="nt">寶箱、頭目、傳說、金色寶可夢、小偷、場景物件</td></tr><tr><th scope="row"><b>扭蛋券</b></th><td>扭蛋抽獎 1 次</td><td class="nt"></td><td class="nt">普通寶可夢 0.25%；大寶箱 1–3 張；傳說 3 張</td></tr><tr><th scope="row"><b>十連扭蛋券</b></th><td>扭蛋抽獎 10 次</td><td class="nt"></td><td class="nt">頭目 1/3；傳說 1/2；大寶箱 15%</td></tr><tr><th scope="row"><b>攜帶道具</b></th><td>見上方「攜帶道具」</td><td class="nt"></td><td class="nt">頭目必掉；小寶箱 8%；大寶箱 50%</td></tr><tr><th scope="row"><b>點心</b></th><td>見上方「點心」</td><td class="nt"></td><td class="nt">頭目 50%；小寶箱 20%；大寶箱必掉</td></tr><tr><th scope="row"><b>寶玉</b></th><td>見上方「寶玉」</td><td class="nt"></td><td class="nt">頭目 1 個、傳說 2 個；小寶箱 35%；大寶箱 1–2 個；普通寶可夢 1/300</td></tr><tr><th scope="row"><b>拐杖糖</b></th><td>聖誕商店的貨幣（活動限定，不能用寶可幣買）</td><td class="nt">每局的掉落額度約每分鐘 1.25 根，每掉 1 根用掉 1 點額度；冰屬性敵人額度 ≥1 就會掉，其他敵人要額度 ≥3；每局開始時額度為 0。</td><td class="nt">聖誕期間（至 1/6）的普通敵人，冰屬性較容易掉；阿爾宙斯登場時一次給 60 根</td></tr></tbody>
+    <tbody><tr><th scope="row"><b>經驗球</b></th><td>經驗值</td><td class="nt">經驗值 20 以上的是大經驗球（金色）。</td><td class="nt">每隻寶可夢；岩石 40%；南瓜</td></tr><tr><th scope="row"><b>回復</b></th><td>回復最大體力的 30%</td><td class="nt"></td><td class="nt">普通寶可夢 1.2%；頭目、傳說必掉；小寶箱 50%；草叢 5%；岩石 6%</td></tr><tr><th scope="row"><b>磁鐵</b></th><td>把整張地圖上的掉落物全部吸過來</td><td class="nt"></td><td class="nt">普通寶可夢 0.8%；頭目、傳說必掉；小寶箱 50%</td></tr><tr><th scope="row"><b>炸彈</b></th><td>畫面上所有敵人受到 60 ＋ 14 × 等級 的傷害</td><td class="nt">不受屬性和防禦影響。</td><td class="nt">普通寶可夢 0.6%</td></tr><tr><th scope="row"><b>寶可幣</b></th><td>本局獲得的寶可幣，結束後存入帳號</td><td class="nt">見「遊戲機制」分頁的寶可幣算法。</td><td class="nt">寶箱、頭目、傳說、金色寶可夢、小偷、場景物件</td></tr><tr><th scope="row"><b>扭蛋券</b></th><td>扭蛋抽獎 1 次</td><td class="nt"></td><td class="nt">普通寶可夢 0.25%；大寶箱 1–3 張；傳說 3 張</td></tr><tr><th scope="row"><b>十連扭蛋券</b></th><td>扭蛋抽獎 10 次</td><td class="nt"></td><td class="nt">頭目 1/3；傳說 1/2；大寶箱 15%</td></tr><tr><th scope="row"><b>攜帶道具</b></th><td>見上方「攜帶道具」</td><td class="nt"></td><td class="nt">頭目必掉；小寶箱 8%；大寶箱 50%</td></tr><tr><th scope="row"><b>點心</b></th><td>見上方「點心」</td><td class="nt"></td><td class="nt">頭目 50%；小寶箱 20%；大寶箱必掉</td></tr><tr><th scope="row"><b>寶玉</b></th><td>見上方「寶玉」</td><td class="nt"></td><td class="nt">頭目 1 個、傳說 2 個；小寶箱 35%；大寶箱 1–2 個；普通寶可夢 1/300</td></tr><tr><th scope="row"><b>拐杖糖</b></th><td>聖誕商店的貨幣（活動限定，不能用寶可幣買）</td><td class="nt">每局的掉落額度約每分鐘 1.25 根，每掉 1 根用掉 1 點額度；冰屬性敵人額度 ≥1 就會掉，其他敵人要額度 ≥3；每局開始時額度為 0。</td><td class="nt">聖誕期間（至 1/6）的普通敵人，冰屬性較容易掉；阿爾宙斯登場時一次給 60 根（只給這一次，和對戰時間無關）</td></tr></tbody>
   </table></div>
 </section>
 
@@ -6176,7 +6199,9 @@ render();
       m.tms.forEach(id => put(id, 't', m, 0));
     });
   }
-  const li = ([m, sg]) => `<li><span class="no">${String(m.dex).padStart(4, '0')}</span><span class="td">${m.types.map(t => `<span class="tdot" data-t="${t}"></span>`).join('')}</span><a href="#pd-${m.fid}" data-go="pd:${m.fid}">${esc(m.zh)}</a>${sg ? '<em>專屬</em>' : ''}</li>`;
+  const NOAB = new Set(["curious-medicine", "galvanize", "gorilla-tactics", "mimicry", "minds-eye", "pastel-veil", "power-of-alchemy", "quick-draw", "surge-surfer", "tangling-hair", "tera-shell", "teraform-zero"]);
+  const abl = (a, k) => { if (!a) return ''; const nm = esc((window.__pdData.abn || {})[a] || a); return `<span class="ab1${k === 2 ? ' hid' : ''}">${NOAB.has(a) ? nm : `<a href="#ab-${a}" data-go="ab:${a}">${nm}</a>`}</span>`; };
+  const li = ([m, sg]) => `<li><span class="no">${String(m.dex).padStart(4, '0')}</span><span class="td">${m.types.map(t => `<span class="tdot" data-t="${t}"></span>`).join('')}</span><span class="nmab"><a href="#pd-${m.fid}" data-go="pd:${m.fid}">${esc(m.zh)}</a>${sg ? '<em>專屬</em>' : ''}<span class="abs">${m.ab.map(abl).join('')}</span></span></li>`;
   function render(id) {
     const D = window.__pdData, root = document.getElementById('mdroot');
     const v = D && D.moves[id];
@@ -6194,7 +6219,7 @@ render();
       <header class="hd"><h1>${esc(v.n)}</h1>
         <div class="meta">${ty(v.t)}${cat}<span>${esc(v.k)}</span>${v.o ? '<span class="fl leg">專屬招式</span>' : ''}${nums}</div>
         <p class="note">${esc(v.d)}完整數值和實戰模擬見「<a href="#mv-${id}" data-go="mv:${id}">招式表</a>」。</p></header>
-      <section id="mds-d"><h2>預設學會 <small>${x.d.length} 隻・升級可學招式與專屬招式，依圖鑑編號排序</small></h2>
+      <section id="mds-d"><h2>預設學會 <small>${x.d.length} 隻・升級可學招式與專屬招式，依圖鑑編號排序・名字後面是特性，「隱」為隱藏特性</small></h2>
         ${x.d.length ? `<ul class="lst">${x.d.map(li).join('')}</ul>` : '<p class="empty">沒有寶可夢預設學會這招。</p>'}</section>
       <section id="mds-t"><h2>招式學習器 <small>${price ? x.t.length + ' 隻・' + price.toLocaleString() + ' 寶可幣・只列出升級學不到的，依圖鑑編號排序' : ''}</small></h2>
         ${price ? (x.t.length ? `<ul class="lst">${x.t.map(li).join('')}</ul>` : '<p class="empty">沒有寶可夢能用學習器學這招。</p>') : '<p class="empty">這招沒有招式學習器。</p>'}</section>`;
