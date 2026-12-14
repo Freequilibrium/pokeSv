@@ -1207,15 +1207,16 @@ td.kind .tb{display:table;margin:4px 0 0}
 #tab-md .note{color:var(--muted);max-width:80ch;margin:0;font-size:14px}
 #tab-md .note a{color:var(--accent)}
 #tab-md .meta b{color:var(--fg)}
-#tab-md .lst{list-style:none;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);column-width:280px;column-gap:22px;font-size:14px}
+#tab-md .lst{list-style:none;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);column-width:340px;column-gap:22px;font-size:14px}
 #tab-md .lst li{break-inside:avoid;display:flex;align-items:baseline;gap:6px;padding:2px 0}
 #tab-md .lst .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;flex:none}
 #tab-md .lst .td{display:inline-flex;gap:2px;width:20px;flex:none}
 #tab-md .lst .tdot{width:8px;height:8px;margin:0}
 #tab-md .lst a{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--muted);min-width:0}
 #tab-md .lst a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-#tab-md .lst .nmab{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
-#tab-md .lst .abs{display:inline-flex;flex-wrap:wrap;gap:0 4px;font-size:12px;color:var(--muted)}
+#tab-md .lst .nmab{min-width:0;flex:1;display:grid;grid-template-columns:6.8em 1fr;gap:0 8px;align-items:baseline}
+#tab-md .lst .pnm{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;overflow-wrap:anywhere}
+#tab-md .lst .abs{display:flex;flex-wrap:wrap;gap:0 4px;font-size:12px;color:var(--muted);text-align:left}
 #tab-md .lst .ab1+.ab1:before{content:"・";margin-right:4px}
 #tab-md .lst .ab1.hid:after{content:"隱";font-size:10px;margin-left:2px;padding:0 3px;border:1px solid var(--line);border-radius:999px}
 #tab-md .lst .abs a{color:var(--muted);border-bottom:1px dotted var(--line)}
@@ -6201,7 +6202,7 @@ render();
   }
   const NOAB = new Set(["curious-medicine", "galvanize", "gorilla-tactics", "mimicry", "minds-eye", "pastel-veil", "power-of-alchemy", "quick-draw", "surge-surfer", "tangling-hair", "tera-shell", "teraform-zero"]);
   const abl = (a, k) => { if (!a) return ''; const nm = esc((window.__pdData.abn || {})[a] || a); return `<span class="ab1${k === 2 ? ' hid' : ''}">${NOAB.has(a) ? nm : `<a href="#ab-${a}" data-go="ab:${a}">${nm}</a>`}</span>`; };
-  const li = ([m, sg]) => `<li><span class="no">${String(m.dex).padStart(4, '0')}</span><span class="td">${m.types.map(t => `<span class="tdot" data-t="${t}"></span>`).join('')}</span><span class="nmab"><a href="#pd-${m.fid}" data-go="pd:${m.fid}">${esc(m.zh)}</a>${sg ? '<em>專屬</em>' : ''}<span class="abs">${m.ab.map(abl).join('')}</span></span></li>`;
+  const li = ([m, sg]) => `<li><span class="no">${String(m.dex).padStart(4, '0')}</span><span class="td">${m.types.map(t => `<span class="tdot" data-t="${t}"></span>`).join('')}</span><span class="nmab"><span class="pnm"><a href="#pd-${m.fid}" data-go="pd:${m.fid}">${esc(m.zh)}</a>${sg ? '<em>專屬</em>' : ''}</span><span class="abs">${m.ab.map(abl).join('')}</span></span></li>`;
   function render(id) {
     const D = window.__pdData, root = document.getElementById('mdroot');
     const v = D && D.moves[id];
